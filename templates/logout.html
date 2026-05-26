@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logout</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f9;
+            text-align: center;
+            padding-top: 150px;
+        }
+
+        .box {
+            background: white;
+            display: inline-block;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            margin-top: 20px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>You have been logged out</h2>
+    <p>Thank you for using the system</p>
+
+    <button class="btn" onclick="goLogin()">Login Again</button>
+</div>
+
+<script>
+    function goLogin() {
+        window.location.href = "login.html"; // change if needed
+    }
+</script>
+
+</body>
+</html>

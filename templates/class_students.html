@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Principal Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 220px;
+            background-color: #003B46;
+            color: white;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 { text-align: center; }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background-color: lightcoral;
+        }
+
+        .main {
+            margin-left: 220px;
+            padding: 20px;
+        }
+
+        .header {
+            background-color: #07575B;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 25%;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .section {
+            display: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background-color: #66A5AD;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .back-btn {
+            margin-top: 15px;
+            padding: 10px;
+            background: darkcyan;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .section-title {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="/principle">Dashboard</a>
+    <a href="/addteacher">Add Teacher</a>
+    <a href="/viewteacher">View Teacher</a>
+    <a href="/hattendance">Attendance</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main">
+    <div class="header">
+        <h2>Student Attendance</h2>
+    </div>
+
+<h2>Class {{ cls }} Students</h2>
+
+<table>
+<tr>
+    <th>ID</th><th>Name</th><th>Phone</th><th>DOB</th>
+    <th>Gender</th><th>Class</th><th>Roll No</th>
+</tr>
+
+{% for s in students %}
+<tr>
+    <td>{{ s[0] }}</td>
+    <td>{{ s[1] }}</td>
+    <td>{{ s[2] }}</td>
+    <td>{{ s[3] }}</td>
+    <td>{{ s[4] }}</td>
+    <td>{{ s[5] }}</td>
+    <td>{{ s[6] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/hattendance" class="back">⬅ Back</a>
+</div>
+</div>
+</body>
+</html>

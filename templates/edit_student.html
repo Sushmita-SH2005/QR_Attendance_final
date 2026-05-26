@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            background: white;
+            margin: 80px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #003B46;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #07575B;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #07575B;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #003B46;
+        }
+
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit Student</h2>
+
+    <form method="post">
+
+        <label>Name</label>
+        <input type="text" name="name" value="{{ student[1] }}" required>
+
+        <br><br>
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ student[2] }}" required>
+
+        <br><br>
+
+        <label>Date of Birth</label>
+        <input type="date" name="dob" value="{{ student[3] }}" required>
+
+        <br><br>
+
+        <label>Gender</label>
+        <input type="text" name="gender" value="{{ student[4] }}" required>
+
+        <br><br>
+
+        <label>Roll Number</label>
+        <input type="text" name="roll_no" value="{{ student[6] }}" required>
+
+        <button type="submit">Update</button>
+    </form>
+</div>
+
+</body>
+</html>

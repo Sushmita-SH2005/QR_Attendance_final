@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+      <title>Admin Dashboard</title>
+ <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background-color: #6EB5C0;
+            padding-top: 20px;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            color: white;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: rgb(8,0,0);
+            padding: 15px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background-color: grey;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 220px;
+            padding: 20px;
+            width: 100%;
+            background-color: white;
+            height: 100vh;
+        }
+
+        .header {
+            background-color:#006C84;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: inline-block;
+            width: 25%;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            margin-top: 10px;
+            background-color: darkblue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: orange;
+        }
+        .marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    background: #eee;
+}
+
+    </style>
+</head>
+
+<body>
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Admin</h2>
+    <a href="/admin">🏠 Dashboard</a>
+    <a href="/atview">👨‍🏫 Teacher View</a>
+    <a href="/aptview">👨‍🎓 Parent View</a>
+    <a href="/applview">🏫 Principal View</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <div class="header">
+        <marquee behavior="alternate">
+          <h2>Admin Dashboard</h2>
+         </marquee>
+        
+    </div>
+
+    <!-- Cards -->
+    <div class="card">
+    <h3>Teacher View</h3>
+    <p>Total: {{ teacher_count }}</p>
+    <a href="/atview"><button class="btn">Open</button></a>
+</div>
+
+<div class="card">
+    <h3>Parent View</h3>
+    <p>Total: {{ parent_count }}</p>
+    <a href="/aptview"><button class="btn">Open</button></a>
+</div>
+
+<div class="card">
+    <h3>Principal View</h3>
+    <p>Total: {{ principal_count }}</p>
+    <a href="/applview"><button class="btn">Open</button></a>
+</div>
+
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

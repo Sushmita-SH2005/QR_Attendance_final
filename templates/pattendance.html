@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background-color: #4F7C82;
+            color: white;
+            height: 100vh;
+            padding-top: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background-color: #93B1B5;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 220px; /* important */
+            padding: 20px;
+        }
+
+        .header {
+            background: #B8E3E9;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        table {
+            width: 80%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #93B1B5;
+            color: white;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #4F7C82;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="/parent_dashboard">Dashboard</a>
+    <a href="/parent_attendance">Attendance</a>
+    <a href="/pnotification">Notifications</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+  <h2>{{ name }} - Full Attendance</h2>
+
+<table border="1">
+<tr>
+    <th>Date</th>
+    <th>Status</th>
+</tr>
+
+{% for r in rows %}
+<tr>
+    <td>{{ r[0] }}</td>
+
+    {% if r[1] == 'present' %}
+        <td style="color:green;">Present</td>
+    {% else %}
+        <td style="color:red;">Absent</td>
+    {% endif %}
+</tr>
+{% endfor %}
+</table>
+
+
+    <a href="/parent_dashboard" class="back-btn">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

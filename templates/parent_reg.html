@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-image: url("rqr.jpg");
+            background-size: cover;
+        }
+
+        .container {
+            width: 350px; /* same size improved */
+            margin: 80px auto;
+            padding: 40px;
+            background: rgb(194, 189, 189);
+            border-radius: 8px;
+        }
+
+        /* TEXT INPUTS ONLY */
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"] {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        /* GENDER GROUP */
+        .gender-group {
+            margin: 10px 0;
+        }
+
+        .gender-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px 0;
+        }
+
+        /* RADIO FIX */
+        .gender-group input {
+            width: auto; /* IMPORTANT FIX */
+        }
+
+        button {
+            width: 48%;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: green;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: red;
+            color: white;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+
+<body>
+
+<marquee bgcolor="lightblue">
+    <h3>QR Code Attendance System</h3>
+</marquee>
+
+<div class="container">
+<h2 style="text-align:center;">Parent Registration</h2>
+
+<form action="/parent_register" method="post" >
+
+<input type="text" name="name" placeholder="Full Name" required>
+<input type="email" name="email" placeholder="Email" required>
+<input type="password" name="password" placeholder="password" required>
+<input type="tel" name="phone" placeholder="Phone Number" required>
+
+
+<label><b>Relation</b></label>
+
+<div class="gender-group">
+    <label><input type="radio" name="relation" value="father" required> Father</label>
+    <label><input type="radio" name="relation" value="mother"> Mother</label>
+    <label><input type="radio" name="relation" value="guardian"> Guardian</label>
+</div>
+<input type="text" name="classes" placeholder="Class " required>
+<input type="text" name="roll_no" placeholder="Roll Number" required>
+<div class="button-group">
+    <button type="submit" class="submit-btn">Register</button>
+    <button type="reset" class="cancel-btn">Cancel</button>
+
+    <br>
+   
+</div>
+
+</form>
+</div>
+
+<script>
+function goToLogin() {
+    alert("Registration Successful!");
+    window.location.href = "LP.html";
+    return false;
+}
+</script>
+
+</body>
+</html>

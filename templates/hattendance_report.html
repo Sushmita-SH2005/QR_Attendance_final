@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Report</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background: #07575B;
+            color: white;
+        }
+
+        .green { background: #c8f7c5; }
+        .orange { background: #ffe4b5; }
+        .red { background: #ffb3b3; }
+
+        .btn {
+            display: block;
+            text-align: center;
+            margin: 20px;
+        }
+
+        a {
+            text-decoration: none;
+            padding: 10px 20px;
+            background: #07575B;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Class {{ cls }} Attendance Report</h2>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Roll No</th>
+    <th>Total Days</th>
+    <th>Present</th>
+    <th>Attendance %</th>
+</tr>
+
+{% for s in report %}
+<tr class="{{ s.color }}">
+    <td>{{ s.id }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.roll }}</td>
+    <td>{{ s.total }}</td>
+    <td>{{ s.present }}</td>
+    <td>{{ s.percentage }}%</td>
+</tr>
+{% endfor %}
+
+</table>
+
+
+<form action="/notify_parents/{{ cls }}" method="post" style="text-align:center; margin:20px;">
+    <button type="submit" style="padding:10px 20px; background:red; color:white; border:none;">
+        🚨 Notify Low Attendance to Parents
+    </button>
+</form>
+
+<div class="btn">
+    <a href="/principle">⬅ Back</a>
+</div>
+
+</body>
+</html>

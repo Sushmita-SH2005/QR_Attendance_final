@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #2c3e50;
+            color: white;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: #34495e;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 220px;
+            padding: 20px;
+            width: 100%;
+            background: #f4f6f9;
+        }
+
+        .header {
+            background: #16a085;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: inline-block;
+            width: 28%;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #16a085;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Student</h2>
+    <a href="student.html">📊 Dashboard</a>
+    <a href="sattendance.html">📅 Attendance</a>
+    <a href="sreport.html">📄 Reports</a>
+    <a href="slogout.html">🚪 Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <div class="header">
+        <h2>Student Dashboard</h2>
+    </div>
+
+    <!-- Cards -->
+    <div class="card">
+        <h3>Attendance %</h3>
+        <p>78%</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Classes</h3>
+        <p>40</p>
+    </div>
+
+    <div class="card">
+        <h3>Present Days</h3>
+        <p>31</p>
+    </div>
+
+    <!-- Attendance Table -->
+    <h3>Recent Attendance</h3>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>01-03-2026</td>
+            <td>Present</td>
+        </tr>
+        <tr>
+            <td>02-03-2026</td>
+            <td>Absent</td>
+        </tr>
+    </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Page</title>
+ 
+    <!-- QR LIBRARY -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background-color:#E99787;
+            color: white;
+            padding-top: 20px;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background-color: #575757;
+        }
+
+        .main {
+            margin-left: 220px;
+            width: 100%;
+        }
+
+        .header {
+            background-color:#949C73;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .class-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+
+        .class-box {
+            background:#EC9C6E;
+            padding: 30px;
+            width: 25%;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .attendance-section {
+            display: none;
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: blue;
+            color: white;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 6px 10px;
+            background: darkcyan;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .btn:hover {
+            background: darkblue;
+        }
+
+        .back-btn {
+            margin-top: 15px;
+            padding: 8px 12px;
+            background: darkcyan;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* QR BOX (ADDED ONLY) */
+        .qr-box {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 2px dashed #333;
+            text-align: center;
+        }
+
+        .reader {
+            width: 300px;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Dashboard</h2>
+    <a href="/teacher_dashboard">Home</a>
+    <a href="/taddstudent">Add Students</a>
+    <a href="/scan">SCAN</a>
+    <a href="/tattendance">Attendance Today</a>
+    <a href="/attendance_by_date">Attendance History</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main">
+    <div class="header">
+        <h2>Attendance</h2>
+    </div>
+
+    <div class="container">
+
+
+<h2>Scan Student QR</h2>
+
+<div id="reader" style="width:500px;"></div><br>
+ <div class="container">
+        <div class="box">
+<a href="/teacher_dashboard" class="back-link">back</a>
+</div>
+</div>
+
+<script>
+function onScanSuccess(decodedText) {
+    // send scanned student_id to Flask
+    fetch('/scan_qr', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'student_id=' + decodedText
+    })
+    .then(res => res.text())
+    .then(data => alert(data));
+}
+
+// start scanner
+new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 })
+    .render(onScanSuccess);
+</script>
+
+</body>
+</html>

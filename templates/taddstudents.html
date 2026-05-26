@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            display: flex;
+            background: #f4f6f9;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background-color: #E99787;
+            color: white;
+            padding-top: 20px;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background-color: #575757;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 220px;
+            width: 100%;
+        }
+
+        .container {
+            width: 400px;
+            margin: 80px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Dashboard</h2>
+    <a href="/teacher_dashboard">Home</a>
+    <a href="/taddstudent">Add Students</a>
+    <a href="/scan">SCAN</a>
+    <a href="/tattendance">Attendance Today</a>
+    <a href="/attendance_by_date">Attendance History</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+    <div class="container">
+        <h2>Add Student</h2>
+
+        <form method="post" action="/addstudent">
+            <input type="text" name="name" placeholder="Enter Name" required>
+
+            <input type="phone" name="phone" placeholder="phone" required>
+             <input type="dob" name="dob" placeholder="dob" required>
+              <input type="gender" name="gender" placeholder="gender" required>
+              <input type="rollno" name="roll_no" placeholder="rollno" required>
+
+             <input type="text" value="Class {{ session['class'] }}" readonly>
+            <button type="submit">Add Student</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

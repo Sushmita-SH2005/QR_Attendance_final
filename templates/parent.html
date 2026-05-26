@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parent Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            display: flex;
+           // background-image: url("D:/SSH/front/pd.jpg");
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background-color:#4F7C82;
+            color: white;
+            height: 100vh;
+            padding-top: 20px;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background-color:#93B1B5;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 220px;
+            width: 100%;
+        }
+
+        .header {
+            background-color: #B8E3E9;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: inline-block;
+            width: 28%;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th {
+            background-color: #66A5AD;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .alert {
+            color: red;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="/parent_dashboard">Dashboard</a>
+    <a href="/parent_attendance">Attendance</a>
+    <a href="/pnotification">Notifications</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <div class="card">
+    <h3>Student Name</h3>
+    <p>{{ name }}</p>
+</div>
+
+<div class="card">
+    <h3>Class</h3>
+    <p>{{ cls }}</p>
+</div>
+
+
+<h3>Weekly Attendance</h3>
+
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+
+    {% for a in attendance %}
+    <tr>
+        <td>{{ a[0] }}</td>
+        <td>{{ a[1] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+    </div>
+
+    
+
+</div>
+
+</body>
+</html>

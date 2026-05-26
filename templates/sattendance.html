@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f9;
+            margin: 0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #2c3e50;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: #34495e;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 220px; /* important */
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header {
+            background-color: #16a085;
+            color: white;
+            padding: 15px;
+        }
+
+        table {
+            width: 70%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #16a085;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        .present {
+            color: green;
+            font-weight: bold;
+        }
+
+        .absent {
+            color: red;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #16a085;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Attendance</h2>
+    <a href="student.html">📊 Dashboard</a>
+    <a href="sattendance.html">📅 Attendance</a>
+    <a href="sreport.html">📄 Report</a>
+    <a href="slogout.html">🚪 Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+    <div class="header">
+        <h2>Attendance Details</h2>
+    </div>
+
+    <p><b>Total Attendance: 78%</b></p>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>01-03-2026</td>
+            <td class="present">Present</td>
+        </tr>
+
+        <tr>
+            <td>02-03-2026</td>
+            <td class="absent">Absent</td>
+        </tr>
+
+        <tr>
+            <td>03-03-2026</td>
+            <td class="present">Present</td>
+        </tr>
+
+        <tr>
+            <td>04-03-2026</td>
+            <td class="present">Present</td>
+        </tr>
+
+        <tr>
+            <td>05-03-2026</td>
+            <td class="absent">Absent</td>
+        </tr>
+    </table>
+
+    <a href="student.html" class="back-btn">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

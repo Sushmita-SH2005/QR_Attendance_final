@@ -1,0 +1,18 @@
+<h2>My Class ({{ cls }}) Attendance</h2>
+
+<table border="1">
+<tr>
+    <th>ID</th><th>Name</th><th>Roll</th>
+    <th>Date</th><th>Status</th>
+</tr>
+
+{% for r in rows %}
+<tr>
+    <td>{{ r[0] }}</td>
+    <td>{{ r[1] }}</td>
+    <td>{{ r[2] }}</td>
+    <td>{{ r[3] or '-' }}</td>
+    <td>{{ r[4] or 'absent' }}</td>
+</tr>
+{% endfor %}
+</table>

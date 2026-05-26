@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher View</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f6f9;
+    margin: 0;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background-color: #6EB5C0;
+    padding-top: 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.sidebar h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: #000;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.sidebar a:hover {
+    background-color: #4a8c96;
+    color: white;
+}
+
+/* Main Content (IMPORTANT FIX) */
+.main {
+    margin-left: 220px;   /* SAME as sidebar width */
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    background: #3498db;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 5px;
+}
+
+/* Table */
+table {
+    width: 80%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #3498db;
+    color: white;
+}
+
+/* Back Link */
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Admin</h2>
+    <a href="/admin">🏠 Dashboard</a>
+    <a href="/atview">👨‍🏫 Teacher View</a>
+    <a href="/aptview">👨‍🎓 Parent View</a>
+    <a href="/applview">🏫 Principal View</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <div class="header">
+        <h2>Teacher Attendance View</h2>
+    </div>
+
+  <h2>Teachers</h2>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Class</th>
+</tr>
+
+{% for t in teachers %}
+<tr>
+    <td>{{ t[0] }}</td>
+    <td>{{ t[1] }}</td>
+    <td>{{ t[2] }}</td>
+    <td>{{ t[4] }}</td>
+    <td>{{ t[5] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+    <a href="/admin_dashboard" class="back-link">⬅ Back to Admin Dashboard</a>
+
+</div>
+
+</body>
+</html>

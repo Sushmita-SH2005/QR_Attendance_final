@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin/Principal Login</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: url("lqr.jpg") no-repeat center center/cover;
+    margin: 0;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+/* Overlay */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    top: 0;
+    left: 0;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Headings */
+.main-heading {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.top-title {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* Login Box */
+.container {
+    width: 320px;
+    padding: 30px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.container h2 {
+    text-align: center;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Link */
+a {
+    text-decoration: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="top-title">Admin / Principal Login</div>
+
+<div class="main-heading">
+    QR Code Attendance System
+</div>
+
+<!-- ✅ CLEAN LOGIN FORM -->
+<div class="container">
+
+<h2>Login</h2>
+
+<form method="post">
+    <input type="email" name="email" placeholder="Enter Email" required>
+    <input type="password" name="password" placeholder="Enter Password" required>
+
+    <button type="submit">Login</button>
+
+    
+</form>
+
+</div>
+
+</body>
+</html>

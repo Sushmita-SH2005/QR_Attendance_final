@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            display: flex;
+            background-image: url("tr.jpg");
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background-color:#E99787;
+            color: white;
+            padding-top: 20px;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background-color: #575757;
+        }
+
+        /* Main */
+        .main {
+            margin-left: 220px;
+            width: 100%;
+        }
+
+        .header {
+            background-color:#949C73;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        /* Class Boxes */
+        .class-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+
+        .class-box {
+            background:#EC9C6E;
+            padding: 40px;
+            width: 25%;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .class-box:hover {
+            background:#d87c50;
+            transform: scale(1.05);
+        }
+
+        /* Attendance Section */
+        .attendance {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            background-color: darkcyan;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: darkblue;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: blue;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Dashboard</h2>
+    <a href="/teacher_dashboard">Home</a>
+    <a href="/taddstudent">Add Students</a>
+    <a href="/scan">SCAN</a>
+    <a href="/tattendance">Attendance Today</a>
+    <a href="/attendance_by_date">Attendance History</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+    <div class="header">
+        <h2>Teacher Dashboard</h2>
+    </div>
+
+    <div class="container">
+
+     
+
+      <body>
+
+<h2>Students of Class {{ cls }}</h2>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Phone</th>
+    <th>DOB</th>
+    <th>Gender</th>
+    <th>Class</th>
+    <th>Roll No</th>
+    <th>Actions</th>
+    <th>QR</th>
+</tr>
+
+{% for s in students %}
+<tr>
+    <td>{{ s[0] }}</td>
+    <td>{{ s[1] }}</td>
+    <td>{{ s[2] }}</td>
+    <td>{{ s[3] }}</td>
+    <td>{{ s[4] }}</td>
+    <td>{{ s[5] }}</td>
+    <td>{{ s[6] }}</td>
+    <td>
+    <a href="/edit_student/{{ s[0] }}">✏ Edit</a> |
+    <a href="/delete_student/{{ s[0] }}" onclick="return confirm('Delete this student?')">❌ Delete</a>
+</td>
+    <td>
+    <img src="{{ url_for('static', filename='qrcodes/' ~ s[0] ~ '.png') }}" width="80" alt="student">
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+
+</body>
+</html>

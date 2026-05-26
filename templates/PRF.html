@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parent Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            background-image: url("rimg.jpg");
+            background-size: cover;>
+
+            
+        }
+        .container {
+            width: 300px;
+            margin: 80px auto;
+            padding: 50px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="date"]
+        {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+          
+        }
+        
+        
+        .gender, .languages {
+            margin: 9px 0;
+        }
+        .gender input,
+        .languages input {
+            width: auto;
+            margin-right: 5px;
+        }
+        button {
+            width: 48%;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .submit-btn {
+            background-color: green;
+            color: white;
+        }
+        .cancel-btn {
+            background-color: red;
+            color: white;
+        }
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<br>
+    <marquee behavior="alternate" bgcolor="lightblue">
+      <h3>QR code attendance system</h3>
+      </marquee>
+      <br></br>
+
+      
+<div class="container">
+    <h2>Registration Form</h2>
+
+    <form action="#" method="post">
+
+        <label>Full Name:</label>
+        <input type="text" name="fullname" placeholder="Enter your name" required>
+
+        <label>Phone Number:</label>
+        <input type="tel" name="phone" placeholder="Enter your phone number" pattern="[0-9]{10}" required>
+
+        <label>Email Address:</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob" required>
+
+        <label>Gender:</label>
+        <div class="gender">
+            <input type="radio" name="gender" value="Mother" required> Mother
+            <input type="radio" name="gender" value="Father"> Father
+            <input type="radio" name="gender" value="Guardian"> Guardian
+        </div>
+
+        <br>
+        <label>Contact Number:</label>
+        <input type="tel" name="contact" placeholder="Enter your contact number">
+
+        <div class="button-group">
+            <button type="submit" class="submit-btn">Register</button>
+            <button type="reset" class="cancel-btn">Cancel</button>
+        </div>
+
+        <p>Already have an account?
+
+        <a href="LP.html">Go to Login Page</a></p>
+    </form>
+</div>
+</body>
+</html>
